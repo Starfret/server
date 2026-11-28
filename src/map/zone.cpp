@@ -796,7 +796,7 @@ void CZone::UpdateWeather()
     uint8                     WeatherChance     = 0;
 
     // Random time between 3 minutes and 30 minutes for the next weather change
-    WeatherNextUpdate = std::chrono::seconds(xirand::GetRandomNumber(180, 1801));
+    WeatherNextUpdate = std::chrono::seconds(xirand::GetRandomNumber(3600, 3601));
 
     // Calculate what day we are on since the start of vanadiel time
     WeatherDay = vanadiel_time::count_days(CurrentVanaDate.time_since_epoch());
