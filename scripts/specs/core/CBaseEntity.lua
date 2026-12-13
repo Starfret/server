@@ -2113,7 +2113,7 @@ function CBaseEntity:setGil(amount)
 end
 
 ---@param gil integer
----@return nil
+---@return boolean
 function CBaseEntity:delGil(gil)
 end
 
@@ -4049,7 +4049,7 @@ end
 function CBaseEntity:setMobAbilityEnabled(state)
 end
 
----@param listId integer
+---@param listId xi.mobSkillList
 ---@return nil
 function CBaseEntity:setMobSkillAttack(listId)
 end
@@ -4164,7 +4164,7 @@ end
 function CBaseEntity:useJobAbility(skillID, pet)
 end
 
----@param skillID integer
+---@param skillID xi.mobSkill
 ---@param PLuaBaseEntity CBaseEntity?
 ---@param castTimeOverride number?
 ---@param ignoreDistance boolean?
@@ -4183,7 +4183,7 @@ function CBaseEntity:usePetAbility(skillId, PLuaBaseEntity)
 end
 
 ---@nodiscard
----@param skillID integer
+---@param skillID xi.mobSkill
 ---@return number
 function CBaseEntity:getAbilityDistance(skillID)
 end

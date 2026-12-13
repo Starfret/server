@@ -23,11 +23,14 @@
 
 #include "common/cbasetypes.h"
 #include "data/enums/behavior.h"
+#include "data/enums/element.h"
 #include "data/enums/emote.h"
 #include "data/enums/emote_mode.h"
 #include "data/enums/entity_flags.h"
 #include "data/enums/fame_area.h"
 #include "data/enums/mob_mod.h"
+#include "data/enums/mob_skill.h"
+#include "data/enums/mob_skill_list.h"
 #include "data/enums/mob_type.h"
 #include "data/enums/music_slot.h"
 #include "data/enums/quest_log.h"
@@ -927,12 +930,12 @@ public:
     auto getSpellListId() const -> uint16;
     auto hasSpellList() const -> bool;
     void setSpellList(uint16 spellListId) const;
-    void setAutoAttackEnabled(bool state);   // halts/resumes auto attack of entity
-    void setRangedAttackEnabled(bool state); // halts/resumes ranged auto attack of entity
-    auto isRangedAttackEnabled() -> bool;    // returns whether ranged auto attack is enabled
-    void setMagicCastingEnabled(bool state); // halt/resumes casting magic
-    void setMobAbilityEnabled(bool state);   // halt/resumes mob skills
-    void setMobSkillAttack(int16 listId);    // enable/disable using mobskills as regular attacks
+    void setAutoAttackEnabled(bool state);           // halts/resumes auto attack of entity
+    void setRangedAttackEnabled(bool state);         // halts/resumes ranged auto attack of entity
+    auto isRangedAttackEnabled() -> bool;            // returns whether ranged auto attack is enabled
+    void setMagicCastingEnabled(bool state);         // halt/resumes casting magic
+    void setMobAbilityEnabled(bool state);           // halt/resumes mob skills
+    void setMobSkillAttack(xi::MobSkillList listId); // enable/disable using mobskills as regular attacks
 
     auto getMobMod(xi::MobMod mobModID) -> int16;
     void setMobMod(xi::MobMod mobModID, int16 value);
@@ -943,8 +946,8 @@ public:
     void setfTPModifierOverride(uint16 skillId, float ftp1, float ftp2, float ftp3);
 
     auto getBattleTime() -> uint32;
-    auto getCrystalElement() const -> ELEMENT;
-    void setCrystalElement(ELEMENT crystalElement);
+    auto getCrystalElement() const -> xi::Element;
+    void setCrystalElement(xi::Element crystalElement);
 
     auto getBehavior() -> xi::Behavior;
     void setBehavior(xi::Behavior behavior);
@@ -964,7 +967,7 @@ public:
     void useJobAbility(uint16 skillID, const sol::object& pet);          // forces a job ability use (players/pets only)
     void useMobAbility(sol::variadic_args va);                           // forces a mob to use a mobability (parameter = skill ID)
     void usePetAbility(uint16 skillId, const sol::object& target) const; // forces a pet to use a pet ability
-    auto getAbilityDistance(uint16 skillID) -> float;                    // Returns the specified distance for mob skill
+    auto getAbilityDistance(xi::MobSkill skillID) -> float;              // Returns the specified distance for mob skill
     auto hasTPMoves() -> bool;
     void drawIn(const sol::variadic_args& va) const; // Forces a mob to draw-in the specified target, or its current target with no args
 
