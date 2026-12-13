@@ -11,10 +11,14 @@ set(DATA_CORE_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/shared_types/action_area/dataset.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/shared_types/action_area/dataset.h
     ${CMAKE_CURRENT_SOURCE_DIR}/shared_types/action_area/yaml.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/shared_types/enmity.h
     ${CMAKE_CURRENT_SOURCE_DIR}/shared_types/look.h
     ${CMAKE_CURRENT_SOURCE_DIR}/shared_types/mob_attributes/dataset.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/shared_types/mob_attributes/dataset.h
     ${CMAKE_CURRENT_SOURCE_DIR}/shared_types/mob_attributes/yaml.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/shared_types/mob_spells/dataset.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/shared_types/mob_spells/dataset.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/shared_types/mob_spells/yaml.h
     ${CMAKE_CURRENT_SOURCE_DIR}/shared_types/position.h
     ${CMAKE_CURRENT_SOURCE_DIR}/shared_types/render.h
     ${CMAKE_CURRENT_SOURCE_DIR}/yaml/enum_keyed_map.h
@@ -25,10 +29,12 @@ set(DATA_CORE_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/yaml/schema_annotations.h
 )
 
+add_data_dataset(abilities)
 add_data_dataset(animation_locks)
 add_data_dataset(status_effects)
 add_data_dataset(ecosystems)
 add_data_dataset(merits)
+add_data_dataset(mob_spell_lists)
 add_data_dataset(grades)
 add_data_dataset(monstrosity)
 add_data_dataset(skills)

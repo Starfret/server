@@ -1020,7 +1020,7 @@ void CLuaBaseEntity::injectActionPacket(const uint32 inTargetID, uint16 inCatego
 {
     auto info       = static_cast<ActionInfo>(inInfo);
     auto reaction   = static_cast<ActionResolution>(inReaction);
-    auto actiontype = static_cast<ActionCategory>(inCategory);
+    auto actiontype = static_cast<xi::ActionCategory>(inCategory);
 
     action_t Action{
         .actorId    = m_PBaseEntity->id,
@@ -16350,7 +16350,7 @@ void CLuaBaseEntity::trustPartyMessage(uint32 message_id) const
  *            }, { ai.r.MA, ai.s.HIGHEST, xi.magic.spellFamily.REFRESH })
  *            trust:addGambit(ai.t.SELF, { ai.c.NOT_STATUS, xi.effect.HASTE }, { ai.r.MA, ai.s.HIGHEST, xi.magic.spellFamily.HASTE })
  *            trust:addGambit(ai.t.TARGET, { ai.c.NOT_STATUS, xi.effect.FLASH }, {
- *                  { ai.r.JA, ai.s.SPECIFIC, xi.ja.DIVINE_EMBLEM },
+ *                  { ai.r.JA, ai.s.SPECIFIC, xi.jobAbility.DIVINE_EMBLEM },
  *                  { ai.r.MA, ai.s.SPECIFIC, xi.magic.spellFamily.FLASH } })
  *  Notes   : Adds a behavior to the gambit system
  ************************************************************************/
@@ -18758,7 +18758,7 @@ auto CLuaBaseEntity::setDamage(uint16 damage, uint8 slot) -> void
  *  Example : local spellListId = mob:getSpellListId()
  ************************************************************************/
 
-auto CLuaBaseEntity::getSpellListId() const -> uint16
+auto CLuaBaseEntity::getSpellListId() const -> xi::MobSpellList
 {
     if (const auto* PMob = dynamic_cast<CMobEntity*>(m_PBaseEntity))
     {
@@ -18768,7 +18768,7 @@ auto CLuaBaseEntity::getSpellListId() const -> uint16
             if (!listId)
             {
                 ShowErrorFmt("CLuaBaseEntity::getSpellListId: {} names its own spells and has no list id", PMob->getName());
-                return 0;
+                return xi::MobSpellList::None;
             }
 
             return *listId;
@@ -18776,7 +18776,7 @@ auto CLuaBaseEntity::getSpellListId() const -> uint16
     }
 
     ShowError("function call on invalid entity! (name: %s type: %d)", m_PBaseEntity->name, m_PBaseEntity->objtype);
-    return 0;
+    return xi::MobSpellList::None;
 }
 
 /************************************************************************
@@ -18803,7 +18803,7 @@ auto CLuaBaseEntity::hasSpellList() const -> bool
  *  Notes   :
  ************************************************************************/
 
-void CLuaBaseEntity::setSpellList(const uint16 spellListId) const
+void CLuaBaseEntity::setSpellList(const xi::MobSpellList spellListId) const
 {
     if (auto* PMob = dynamic_cast<CMobEntity*>(m_PBaseEntity))
     {
@@ -19763,7 +19763,7 @@ void CLuaBaseEntity::restoreFromChest(CLuaBaseEntity* PLuaBaseEntity, uint32 res
 
             auto Action = action_t{
                 .actorId    = PTarget->id,
-                .actiontype = ActionCategory::MobSkillFinish,
+                .actiontype = xi::ActionCategory::MobSkillFinish,
                 .targets    = {
                     {
                         .actorId = PChar->id,
